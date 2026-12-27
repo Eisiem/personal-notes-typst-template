@@ -1,39 +1,42 @@
-# personal-notes-typst-template
+# Personal Notes
 
-*A modular, multi-theme Typst framework for academic notes.*
+Personal Notes is a [Typst](https://typst.app/) package for writing lecture notes, study guides, and problem sets. Write your definitions, examples, theorems, and exercises once, then switch themes without changing the content.
 
-## Overview
+## Choose a theme
 
-This template separates document content, semantic structure, and visual presentation, allowing the same academic notes to be rendered using different themes.
+- **Classic** pairs serif headings with framed statements and a formal title page.
+- **Notebook** uses ruled paper, handwritten headings, and labels in the margins.
+- **Modern** uses illustrated cards, bold typography, and color-coded tables.
 
-The project aims to provide a unified foundation for mathematical, scientific, and general academic writing.
+## Try it out
 
-## Planned features
+Save the following example as `example.typ` next to `lib.typ` and run `typst compile example.typ`.
 
-- Semantic blocks for definitions, theorems, proofs, exercises, examples, and methods.
-- Shared numbering and cross-referencing infrastructure.
-- Table of contents and thematic and alphabetical glossaries.
-- Three built-in themes.
-- Extensible architecture for custom themes.
-- PDF and future HTML support.
+```typst
+#import "lib.typ": *
+#show: notes.with(title: "Number theory", terms: "alphabetical")
 
-## Themes
+= Parity
 
-| Theme | Style |
-|---|---|
-| Classic | Traditional academic typesetting |
-| Notebook | Structured and approachable study notes |
-| Modern | Contemporary academic design |
+#definition[Even integer][An integer is even if it is divisible by two.]
 
-## Design principles
+#theorem[Adding even integers][
+  The sum of two even integers is even.
+][
+  Write the integers as $2a$ and $2b$. Their sum is $2(a + b)$,
+  which is divisible by two.
+]
 
-- Separation of concerns.
-- Semantic-first document authoring.
-- Consistent public API.
-- Modular and extensible architecture.
-- Minimal duplication.
-- Visual independence between themes.
+#demonstrations()
+```
 
-## Status
+Classic is the default. To try Notebook, replace the import with these two lines. Use `modern` in both places for Modern.
 
-Currently under development.
+```typst
+#import "lib.typ": bind, notebook
+#let (notes, definition, theorem, demonstrations, ..) = bind(notebook)
+```
+
+Typst builds a linked table of contents from your headings. The theorem number links to its proof, and the proof links back. Definitions appear in an alphabetical glossary. Use `terms: "thematic"` to group them by chapter instead.
+
+For the intended typography, use Bitter and Bricolage Grotesque for Classic, Kalam and Caveat for Notebook, or Bricolage Grotesque and DejaVu Sans Mono for Modern.
