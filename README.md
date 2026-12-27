@@ -8,6 +8,21 @@ Personal Notes is a [Typst](https://typst.app/) package for writing lecture note
 - **Notebook** uses ruled paper, handwritten headings, and labels in the margins.
 - **Modern** uses illustrated cards, bold typography, and color-coded tables.
 
+| Theme | Fonts |
+|---|---|
+| Classic | [Bitter](https://fonts.google.com/specimen/Bitter) (Regular and Medium) for the title and headings, [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) (Regular and ExtraBold) for text, and DejaVu Sans for the method icon. |
+| Notebook | [Kalam](https://fonts.google.com/specimen/Kalam) (Regular and Bold) for text and [Caveat](https://fonts.google.com/specimen/Caveat) for handwritten headings and margin labels. Libertinus Serif is the fallback. |
+| Modern | [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) (Regular and ExtraBold) for text and DejaVu Sans Mono for code, labels, and page numbers. |
+
+Install the fonts for your chosen theme in your user account before compiling.
+On Linux, copy the font files into `~/.local/share/fonts/` and run
+`fc-cache`, then use `typst fonts` to check that Typst sees them. The Typst
+CLI includes Libertinus Serif and DejaVu Sans Mono. If DejaVu Sans is
+missing for Classic, install it from the [DejaVu project](https://dejavu-fonts.github.io/).
+
+Local installation is temporary while we wait for Typst to handle package
+font dependencies automatically. [Typst issue #2469](https://github.com/typst/typst/issues/2469)
+
 ## Try it out
 
 Save the following example as `example.typ` next to `lib.typ` and run `typst compile example.typ`.
@@ -38,5 +53,3 @@ Classic is the default. To try Notebook, replace the import with these two lines
 ```
 
 Typst builds a linked table of contents from your headings. The theorem number links to its proof, and the proof links back. Definitions appear in an alphabetical glossary. Use `terms: "thematic"` to group them by chapter instead.
-
-For the intended typography, use Bitter and Bricolage Grotesque for Classic, Kalam and Caveat for Notebook, or Bricolage Grotesque and DejaVu Sans Mono for Modern.
