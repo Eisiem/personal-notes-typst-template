@@ -1,3 +1,4 @@
+// From the package root: typst compile --root . tests/reference.typ
 #import "../lib.typ" as package
 #import "../core.typ": records, sort-key
 #let themes = (
@@ -24,7 +25,7 @@
   exercise-ref,
   ilt,
   qed,
-) = package.bind(themes.at(sys.inputs.at("theme")))
+) = package.bind(themes.at(sys.inputs.at("theme", default: "classic")))
 
 #show: notes.with(title: "Sets and functions", number: 2)
 

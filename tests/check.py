@@ -24,7 +24,9 @@ def pages(pdf):
 
 def check(theme, args, folder, expected):
     pdf = folder / f"{theme}.pdf"
-    command = ["typst", "compile", "--root", ROOT, "--input", f"theme={theme}"]
+    command = ["typst", "compile", "--root", ROOT]
+    if theme != "classic":
+        command.extend(["--input", f"theme={theme}"])
     for path in args.font_path:
         command.extend(["--font-path", path])
     subprocess.run([*command, ROOT / "tests/reference.typ", pdf], check=True)
